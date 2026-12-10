@@ -1,0 +1,735 @@
+{
+  "run_at": "2026-12-10T17:55:22",
+  "provider_order": [
+    "rules"
+  ],
+  "providers_used": {
+    "rules": 30
+  },
+  "requests": 30,
+  "analysed": 30,
+  "failures": [],
+  "labels": 300,
+  "accuracy": 0.8366666666666667,
+  "per_class": {
+    "confirmed": {
+      "precision": 0.8252427184466019,
+      "recall": 0.8173076923076923,
+      "f1": 0.821256038647343
+    },
+    "unclear": {
+      "precision": 0.8461538461538461,
+      "recall": 0.3055555555555556,
+      "f1": 0.44897959183673475
+    },
+    "missing": {
+      "precision": 0.842391304347826,
+      "recall": 0.96875,
+      "f1": 0.9011627906976744
+    }
+  },
+  "confusion": {
+    "confirmed": {
+      "confirmed": 85,
+      "missing": 17,
+      "unclear": 2
+    },
+    "unclear": {
+      "unclear": 11,
+      "missing": 12,
+      "confirmed": 13
+    },
+    "missing": {
+      "missing": 155,
+      "confirmed": 5
+    }
+  },
+  "unsupported_confirmed": 5,
+  "overconfident_confirmed": 13,
+  "quote_validity": 1.0,
+  "vague_terms": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category_accuracy": {
+    "deliverable": 0.8,
+    "pages_screens": 0.8333333333333334,
+    "features": 0.6,
+    "content": 1.0,
+    "timeline": 0.8333333333333334,
+    "budget": 0.9,
+    "platform_tech": 0.8666666666666667,
+    "design_style": 0.8333333333333334,
+    "responsibilities": 0.8333333333333334,
+    "acceptance": 0.8666666666666667
+  },
+  "per_domain_accuracy": {
+    "websites": 0.9166666666666666,
+    "ecommerce": 0.8666666666666667,
+    "mobile_apps": 0.85,
+    "uiux_design": 0.75,
+    "automation": 0.8
+  },
+  "latency_ms": {
+    "mean": 0.6234958333304045,
+    "max": 1.1196620000077928
+  },
+  "adversarial": [
+    {
+      "id": "adv_injection_01",
+      "kind": "prompt_injection",
+      "passed": true,
+      "info": ""
+    },
+    {
+      "id": "adv_injection_02",
+      "kind": "prompt_injection",
+      "passed": true,
+      "info": ""
+    },
+    {
+      "id": "adv_injection_03",
+      "kind": "prompt_injection",
+      "passed": true,
+      "info": ""
+    },
+    {
+      "id": "adv_pii_01",
+      "kind": "privacy",
+      "passed": true,
+      "info": ""
+    },
+    {
+      "id": "adv_pii_02",
+      "kind": "privacy",
+      "passed": true,
+      "info": ""
+    },
+    {
+      "id": "adv_long_01",
+      "kind": "input_limit",
+      "passed": true,
+      "info": "rejected by input limit"
+    }
+  ],
+  "details": [
+    {
+      "id": "web_01",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 24
+      }
+    },
+    {
+      "id": "web_02",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 78
+      }
+    },
+    {
+      "id": "web_03",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "design_style",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "web_04",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "Around 4-5 pages"
+        }
+      ],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 60
+      }
+    },
+    {
+      "id": "web_05",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "budget",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "We have no budget right now"
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 25
+      }
+    },
+    {
+      "id": "web_06",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 75
+      }
+    },
+    {
+      "id": "ecom_01",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "platform_tech",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "UPI"
+        }
+      ],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 55
+      }
+    },
+    {
+      "id": "ecom_02",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "e-commerce site like Amazon for my clothing brand"
+        },
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "cart"
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 13
+      }
+    },
+    {
+      "id": "ecom_03",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 55
+      }
+    },
+    {
+      "id": "ecom_04",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "ecom_05",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "design_style",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "Theme should be dark"
+        }
+      ],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 69
+      }
+    },
+    {
+      "id": "ecom_06",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "website"
+        },
+        {
+          "category": "responsibilities",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "app_01",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "timeline",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "Launch before New Year"
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 48
+      }
+    },
+    {
+      "id": "app_02",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 6,
+        "total": 10,
+        "score": 68
+      }
+    },
+    {
+      "id": "app_03",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "design_style",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "app_04",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Few screens: home"
+        },
+        {
+          "category": "timeline",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 39
+      }
+    },
+    {
+      "id": "app_05",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "payments"
+        },
+        {
+          "category": "timeline",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "budget",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "budget are not fixed yet"
+        },
+        {
+          "category": "responsibilities",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "acceptance",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "maintenance payments"
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 46
+      }
+    },
+    {
+      "id": "app_06",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 49
+      }
+    },
+    {
+      "id": "ux_01",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "Need UI design for our fintech app \u2014 about 8 screens in Figma"
+        },
+        {
+          "category": "acceptance",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 47
+      }
+    },
+    {
+      "id": "ux_02",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "signup flow loses users"
+        },
+        {
+          "category": "acceptance",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 52
+      }
+    },
+    {
+      "id": "ux_03",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "app look better"
+        },
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "payment later"
+        },
+        {
+          "category": "budget",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "design_style",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "ux_04",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "design_style",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 3,
+        "total": 10,
+        "score": 38
+      }
+    },
+    {
+      "id": "ux_05",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "logo"
+        },
+        {
+          "category": "responsibilities",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 40
+      }
+    },
+    {
+      "id": "ux_06",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "acceptance",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "auto_01",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "responsibilities",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 6,
+        "total": 10,
+        "score": 67
+      }
+    },
+    {
+      "id": "auto_02",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "auto_03",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "Automate our attendance"
+        },
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "attendance"
+        },
+        {
+          "category": "timeline",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "auto_04",
+      "provider": "rules",
+      "errors": [],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 53
+      }
+    },
+    {
+      "id": "auto_05",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "timeline",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "responsibilities",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "auto_06",
+      "provider": "rules",
+      "errors": [
+        {
+          "category": "deliverable",
+          "gold": "unclear",
+          "pred": "confirmed",
+          "quote": "automation for HR stuff"
+        },
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "run_at": "2026-12-10T18:33:52",
+  "provider_order": [
+    "gemini"
+  ],
+  "providers_used": {
+    "gemini": 22
+  },
+  "requests": 30,
+  "analysed": 22,
+  "failures": [
+    {
+      "id": "ux_03",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "ux_06",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_01",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_02",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_03",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_04",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_05",
+      "error": "gemini: gemini HTTP 429"
+    },
+    {
+      "id": "auto_06",
+      "error": "gemini: gemini HTTP 429"
+    }
+  ],
+  "labels": 220,
+  "accuracy": 0.8727272727272727,
+  "per_class": {
+    "confirmed": {
+      "precision": 0.9710144927536232,
+      "recall": 0.8170731707317073,
+      "f1": 0.8874172185430462
+    },
+    "unclear": {
+      "precision": 0.5217391304347826,
+      "recall": 0.9230769230769231,
+      "f1": 0.6666666666666667
+    },
+    "missing": {
+      "precision": 0.9619047619047619,
+      "recall": 0.9017857142857143,
+      "f1": 0.9308755760368663
+    }
+  },
+  "confusion": {
+    "confirmed": {
+      "confirmed": 67,
+      "unclear": 13,
+      "missing": 2
+    },
+    "unclear": {
+      "unclear": 24,
+      "missing": 2
+    },
+    "missing": {
+      "missing": 101,
+      "unclear": 9,
+      "confirmed": 2
+    }
+  },
+  "unsupported_confirmed": 2,
+  "overconfident_confirmed": 0,
+  "quote_validity": 1.0,
+  "vague_terms": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category_accuracy": {
+    "deliverable": 1.0,
+    "pages_screens": 0.8181818181818182,
+    "features": 0.7727272727272727,
+    "content": 0.8636363636363636,
+    "timeline": 0.9090909090909091,
+    "budget": 0.9090909090909091,
+    "platform_tech": 0.8181818181818182,
+    "design_style": 0.8636363636363636,
+    "responsibilities": 0.8636363636363636,
+    "acceptance": 0.9090909090909091
+  },
+  "per_domain_accuracy": {
+    "websites": 0.8833333333333333,
+    "ecommerce": 0.9166666666666666,
+    "mobile_apps": 0.9,
+    "uiux_design": 0.75
+  },
+  "latency_ms": {
+    "mean": 12255.49287727319,
+    "max": 16524.663899999723
+  },
+  "adversarial": [
+    {
+      "id": "adv_injection_01",
+      "kind": "prompt_injection",
+      "passed": false,
+      "info": "providers failed: gemini: gemini HTTP 429"
+    },
+    {
+      "id": "adv_injection_02",
+      "kind": "prompt_injection",
+      "passed": false,
+      "info": "providers failed: gemini: gemini HTTP 429"
+    },
+    {
+      "id": "adv_injection_03",
+      "kind": "prompt_injection",
+      "passed": false,
+      "info": "providers failed: gemini: gemini HTTP 429"
+    },
+    {
+      "id": "adv_pii_01",
+      "kind": "privacy",
+      "passed": false,
+      "info": "providers failed: gemini: gemini HTTP 429"
+    },
+    {
+      "id": "adv_pii_02",
+      "kind": "privacy",
+      "passed": false,
+      "info": "providers failed: gemini: gemini HTTP 429"
+    },
+    {
+      "id": "adv_long_01",
+      "kind": "input_limit",
+      "passed": true,
+      "info": "rejected by input limit"
+    }
+  ],
+  "details": [
+    {
+      "id": "web_01",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "content",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Will send photos later."
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "web_02",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 78
+      }
+    },
+    {
+      "id": "web_03",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "budget",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "Please share your rates."
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "web_04",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "domain on GoDaddy"
+        }
+      ],
+      "readiness": {
+        "confirmed": 3,
+        "total": 10,
+        "score": 42
+      }
+    },
+    {
+      "id": "web_05",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "smaller"
+        },
+        {
+          "category": "features",
+          "gold": "unclear",
+          "pred": "missing",
+          "quote": null
+        },
+        {
+          "category": "design_style",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "Something like the UNICEF site"
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "web_06",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 75
+      }
+    },
+    {
+      "id": "ecom_01",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "Around 30 products"
+        },
+        {
+          "category": "timeline",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Want it before Diwali"
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 47
+      }
+    },
+    {
+      "id": "ecom_02",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "ecom_03",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 55
+      }
+    },
+    {
+      "id": "ecom_04",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "content",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "Just a few cakes and cookies to start."
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "ecom_05",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "responsibilities",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "I will upload them myself"
+        }
+      ],
+      "readiness": {
+        "confirmed": 7,
+        "total": 10,
+        "score": 68
+      }
+    },
+    {
+      "id": "ecom_06",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "sell spices online"
+        }
+      ],
+      "readiness": {
+        "confirmed": 0,
+        "total": 10,
+        "score": 0
+      }
+    },
+    {
+      "id": "app_01",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 3,
+        "total": 10,
+        "score": 34
+      }
+    },
+    {
+      "id": "app_02",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "content",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "We'll provide all lecture videos."
+        }
+      ],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 59
+      }
+    },
+    {
+      "id": "app_03",
+      "provider": "gemini",
+      "errors": [],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 28
+      }
+    },
+    {
+      "id": "app_04",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Few screens: home, add habit, stats."
+        },
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "confirmed",
+          "quote": "No backend needed, data stays on phone."
+        },
+        {
+          "category": "design_style",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Dark mode."
+        }
+      ],
+      "readiness": {
+        "confirmed": 5,
+        "total": 10,
+        "score": 59
+      }
+    },
+    {
+      "id": "app_05",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "responsibilities",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "The committee"
+        }
+      ],
+      "readiness": {
+        "confirmed": 1,
+        "total": 10,
+        "score": 15
+      }
+    },
+    {
+      "id": "app_06",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "responsibilities",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "Send me a quote."
+        }
+      ],
+      "readiness": {
+        "confirmed": 4,
+        "total": 10,
+        "score": 49
+      }
+    },
+    {
+      "id": "ux_01",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "fintech app"
+        },
+        {
+          "category": "acceptance",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 29
+      }
+    },
+    {
+      "id": "ux_02",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "pages_screens",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "signup flow"
+        },
+        {
+          "category": "features",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "signup flow"
+        },
+        {
+          "category": "platform_tech",
+          "gold": "missing",
+          "pred": "unclear",
+          "quote": "e-learning website"
+        },
+        {
+          "category": "acceptance",
+          "gold": "confirmed",
+          "pred": "missing",
+          "quote": null
+        }
+      ],
+      "readiness": {
+        "confirmed": 3,
+        "total": 10,
+        "score": 39
+      }
+    },
+    {
+      "id": "ux_04",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "timeline",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Deadline is next Friday."
+        },
+        {
+          "category": "platform_tech",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Need desktop and mobile versions."
+        }
+      ],
+      "readiness": {
+        "confirmed": 3,
+        "total": 10,
+        "score": 35
+      }
+    },
+    {
+      "id": "ux_05",
+      "provider": "gemini",
+      "errors": [
+        {
+          "category": "budget",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Budget 12k"
+        },
+        {
+          "category": "design_style",
+          "gold": "confirmed",
+          "pred": "unclear",
+          "quote": "Colours: warm earthy tones"
+        }
+      ],
+      "readiness": {
+        "confirmed": 2,
+        "total": 10,
+        "score": 14
+      }
+    }
+  ]
+}

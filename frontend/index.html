@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady — clear project briefs before work begins</title>
+  <meta name="description" content="Paste a client request. See what's confirmed, unclear and missing, get the questions to ask, and build a brief that never guesses.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#" class="logo"><span class="logo-mark">BR</span> BriefReady</a>
+    <nav>
+      <a href="#how" class="nav-link">How it works</a>
+      <a href="#try" class="btn btn-primary btn-sm">Try it</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">For freelancers and small teams</p>
+      <h1>Never guess what your client meant.</h1>
+      <p class="lead">Understand the request. Clarify the scope. Build with confidence. Paste a vague client message and get a
+        checked review, the questions to ask, and a brief built only from what the client actually said.</p>
+      <div class="hero-actions">
+        <a href="#try" class="btn btn-primary">Review a request</a>
+        <a href="#how" class="btn btn-ghost">How it works</a>
+      </div>
+      <div class="hero-example card">
+        <p class="example-quote">“Need a <u class="vague">modern</u> website for my café. Just <u class="vague">a few</u> pages, <u class="vague">ASAP</u>.”</p>
+        <span class="arrow" aria-hidden="true">→</span>
+        <ul class="example-list">
+          <li><b class="c-ok">✓ Confirmed</b> website for a café</li>
+          <li><b class="c-warn">? Unclear</b> pages, deadline, style</li>
+          <li><b class="c-miss">! Missing</b> features, budget, content…</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW IT WORKS ======================= -->
+  <section id="how" class="how">
+    <div class="container how-grid">
+      <div><span class="num">01</span><h2>See what was really said</h2>
+        <p>Ten key project decisions, each marked Confirmed, Unclear or Missing — with the client's exact words as proof.</p></div>
+      <div><span class="num">02</span><h2>Ask the right questions</h2>
+        <p>Vague words like “modern”, “ASAP” and “a few pages” are flagged and turned into short, polite questions.</p></div>
+      <div><span class="num">03</span><h2>Build a brief that never guesses</h2>
+        <p>The brief uses only confirmed details. Everything else stays “To be confirmed” until the client answers.</p></div>
+    </div>
+    <div class="container">
+      <div class="trust">
+        <b>Why you can trust the result</b>
+        <p>The AI only proposes. Our code checks that every quoted phrase really appears in the client's message, downgrades
+          anything that relies on vague wording, and ignores text that tries to give the AI instructions. Emails and phone
+          numbers are masked in your browser first, and nothing is stored on our server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE TOOL ======================= -->
+  <section id="try" class="tool">
+    <div class="container">
+
+      <!-- Step 1: paste -->
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><div><h2>Paste one client request</h2>
+          <p class="muted">From WhatsApp, email or a DM — up to 4,000 characters.</p></div></div>
+        <div class="card">
+          <div class="samples" id="samples"><span class="muted small">Try a sample:</span></div>
+          <label for="request" class="sr-only">Client request</label>
+          <textarea id="request" rows="6" maxlength="4000"
+            placeholder='e.g. "Hi! Need a modern website for my café. Keep it simple, just a few pages. Can you do it ASAP?"'></textarea>
+          <div class="row-between">
+            <p class="muted small">🔒 Emails and phone numbers are masked in your browser before anything is sent. Use only synthetic or anonymised text.</p>
+            <div class="row">
+              <span id="count" class="muted small">0 / 4,000</span>
+              <button id="reset" class="link-btn" type="button" hidden>Start over</button>
+              <button id="analyze" class="btn btn-primary" type="button">Analyse request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="status" aria-live="polite"></div>
+
+      <div id="results" hidden>
+        <!-- Step 2: review -->
+        <div class="step" id="review">
+          <div class="step-head"><span class="step-num">2</span><div><h2>Review what the client actually said</h2>
+            <p class="muted">Click any item to highlight its evidence in the message.</p></div></div>
+
+          <div class="card readiness">
+            <div class="row-between">
+              <div><p class="label">Brief readiness</p>
+                <p class="big"><span id="r-count"></span> <span class="muted">decisions confirmed</span></p></div>
+              <div class="right"><p class="big"><span id="r-score"></span><span class="muted"> / 100</span></p>
+                <p class="muted small">weighted by how much each decision blocks work</p></div>
+            </div>
+            <div class="bar" role="progressbar" aria-label="Readiness score" aria-valuemin="0" aria-valuemax="100"><div id="r-bar"></div></div>
+            <div class="chips"><span class="chip" id="r-provider"></span><span class="chip chip-blue" id="r-notice"></span></div>
+            <ul id="r-warnings" class="warnings"></ul>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Choose view">
+            <button role="tab" data-tab="message" aria-selected="false">Client's message</button>
+            <button role="tab" data-tab="review" aria-selected="true">Review</button>
+          </div>
+
+          <div class="split">
+            <div class="pane" data-pane="message">
+              <div class="sticky">
+                <p class="label accent" id="source-caption">Client's message</p>
+                <div id="source" class="source card" aria-label="Client's message"></div>
+                <div id="vague-box"><h3>Vague words</h3><ul id="vague"></ul></div>
+              </div>
+            </div>
+            <div class="pane active" data-pane="review" id="findings"></div>
+          </div>
+        </div>
+
+        <!-- Step 3: questions -->
+        <div class="step">
+          <div class="step-head"><span class="step-num">3</span><div><h2>Ask the client</h2>
+            <p class="muted">Most important first. Edit the wording, then copy them into your chat.</p></div></div>
+          <ol id="questions" class="questions"></ol>
+          <button id="copy-questions" class="btn btn-dark" type="button">Copy all questions</button>
+        </div>
+
+        <!-- Step 4: client reply -->
+        <div class="step">
+          <div class="step-head"><span class="step-num">4</span><div><h2>Paste the client's reply</h2>
+            <p class="muted">BriefReady matches answers to open questions and checks each one against the reply.</p></div></div>
+          <label for="reply" class="sr-only">Client's reply</label>
+          <textarea id="reply" rows="4" maxlength="4000" placeholder="Paste the client's reply here…"></textarea>
+          <div class="row">
+            <button id="apply-reply" class="btn btn-primary" type="button">Update the brief</button>
+            <button id="use-sample-reply" class="link-btn" type="button" hidden>Use the sample client reply</button>
+          </div>
+        </div>
+
+        <!-- Step 5: brief -->
+        <div class="step">
+          <div class="step-head"><span class="step-num">5</span><div><h2>Your brief and checklist</h2>
+            <p class="muted">Built only from confirmed details. Open decisions stay “To be confirmed”.</p></div></div>
+          <div class="card">
+            <p id="brief-summary"></p>
+            <div id="brief-fields" class="fields"></div>
+            <h3>Deliverables checklist</h3>
+            <ul id="checklist" class="checklist"></ul>
+            <div class="row">
+              <button id="copy-brief" class="btn btn-dark" type="button">Copy brief</button>
+              <button id="download-brief" class="btn btn-ghost" type="button">Download .md</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container row-between small muted">
+    <p>BriefReady · Team Pixels · CodeElite</p>
+    <p>AI drafts need human review. BriefReady does not replace a contract.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" hidden></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

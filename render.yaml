@@ -1,0 +1,19 @@
+# Free deployment on Render: New + > Blueprint > pick the GitHub repo.
+# Then add GEMINI_API_KEY and GROQ_API_KEY under Environment.
+services:
+  - type: web
+    name: briefready
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PROVIDER_ORDER
+        value: gemini,groq,rules
